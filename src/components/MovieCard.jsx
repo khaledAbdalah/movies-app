@@ -4,22 +4,22 @@ const MovieCard = ( { movie: { title, vote_average, poster_path, release_date, o
    return (
       <div className='movie-card'>
          <img
-            src={ `https://image.tmdb.org/t/p/w500${ poster_path }` }
+            src={ poster_path ? `https://image.tmdb.org/t/p/w500${ poster_path }` : 'No-Poster.png' }
             alt={ title }
          />
          <div className='mt-4'>
-            <h3>{ title }</h3>
+            <h3>{ title || "Unknown Title" }</h3>
             <div className='content'>
                <div className='rating'>
                   <img src="star.svg" alt="star icon"/>
-                  <p>{ vote_average && vote_average.toFixed( 1 ) }</p>
+                  <p>{ vote_average?.toFixed( 1 ) || 0 }</p>
                </div>
 
                <span>•</span>
-               <p className='lang'>{ original_language }</p>
+               <p className='lang'>{ original_language || "N/A" }</p>
 
                <span>•</span>
-               <p className='year'>{ release_date.split( '-' )[ 0 ] }</p>
+               <p className='year'>{ release_date?.split( '-' )[ 0 ] || "N/A" }</p>
             </div>
          </div>
       </div>
